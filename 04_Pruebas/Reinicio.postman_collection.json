@@ -1,0 +1,68 @@
+{
+  "info": {
+    "name": "Ejercicio 4 · Verificación tras reinicio",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "11 · Consultar detalle",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Estado y versión persistidos\", () => { const s = pm.response.json(); pm.expect(s.estado).to.equal(\"CANCELADA\"); pm.expect(s.version).to.equal(Number(pm.environment.get(\"version_inicial\")) + 1); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/solicitudes/{{solicitud_id}}"
+      }
+    },
+    {
+      "name": "12 · Consultar historial",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Solo el cambio aceptado genera historial\", () => { const h = pm.response.json(); pm.expect(h).to.have.lengthOf(1); pm.expect(h[0].anterior).to.equal(\"REGISTRADA\"); pm.expect(h[0].nuevo).to.equal(\"CANCELADA\"); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/solicitudes/{{solicitud_id}}/historial"
+      }
+    },
+    {
+      "name": "15 · Ver el registro de API en la web",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"El código está en la vista Thymeleaf\", () => pm.expect(pm.response.text()).to.include(pm.environment.get(\"codigo\")));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/solicitudes/{{solicitud_id}}"
+      }
+    }
+  ]
+}

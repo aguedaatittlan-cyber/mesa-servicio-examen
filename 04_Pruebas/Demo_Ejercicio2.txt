@@ -1,0 +1,13 @@
+Total S/ 360.70
+cliente@ejemplo.test: Solicitud SOL-001 pasó de REGISTRADA a ASIGNADA en 2026-12-12T20:35:57.443623900Z
+cliente@ejemplo.test: Solicitud SOL-001 pasó de ASIGNADA a EN_ATENCION en 2026-12-12T20:35:57.443623900Z
+cliente@ejemplo.test: Solicitud SOL-001 pasó de EN_ATENCION a EN_ESPERA en 2026-12-12T20:35:57.458712200Z
+cliente@ejemplo.test: Solicitud SOL-001 pasó de EN_ESPERA a EN_ATENCION en 2026-12-12T20:35:57.458712200Z
+cliente@ejemplo.test: Solicitud SOL-001 pasó de EN_ATENCION a RESUELTA en 2026-12-12T20:35:57.459718800Z
+Estado final: RESUELTA
+Eventos de auditoría: 5
+EventoTransicion[idSolicitud=SOL-001, anterior=REGISTRADA, nuevo=ASIGNADA, fecha=2026-12-12T20:35:57.443623900Z, detalle=TEC-07]
+EventoTransicion[idSolicitud=SOL-001, anterior=ASIGNADA, nuevo=EN_ATENCION, fecha=2026-12-12T20:35:57.443623900Z, detalle=Inicio de atención]
+EventoTransicion[idSolicitud=SOL-001, anterior=EN_ATENCION, nuevo=EN_ESPERA, fecha=2026-12-12T20:35:57.458712200Z, detalle=Pendiente de respuesta del cliente]
+EventoTransicion[idSolicitud=SOL-001, anterior=EN_ESPERA, nuevo=EN_ATENCION, fecha=2026-12-12T20:35:57.458712200Z, detalle=Cliente confirmó disponibilidad]
+EventoTransicion[idSolicitud=SOL-001, anterior=EN_ATENCION, nuevo=RESUELTA, fecha=2026-12-12T20:35:57.459718800Z, detalle=Configuración corregida y verificada]

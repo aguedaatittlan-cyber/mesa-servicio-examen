@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{marco :: head('Operación rechazada')}"></head>
+<body><header th:replace="~{marco :: nav}"></header><main>
+<h1 th:text="|Operación rechazada · HTTP ${codigo}|"></h1><p th:text="${mensaje}"></p>
+<p><a th:href="@{/solicitudes}">Ir a solicitudes</a> · <a th:href="@{/}">Ir al dashboard</a></p></main></body>
+</html>

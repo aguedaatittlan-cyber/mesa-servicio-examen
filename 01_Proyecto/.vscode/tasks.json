@@ -1,0 +1,139 @@
+{
+    "version":  "2.0.0",
+    "tasks":  [
+                  {
+                      "label":  "Calculadora interactiva",
+                      "type":  "process",
+                      "command":  "cmd.exe",
+                      "args":  [
+                                   "/d",
+                                   "/c",
+                                   "ejercicio.cmd",
+                                   "calcular"
+                               ],
+                      "options":  {
+                                      "cwd":  "${workspaceFolder}"
+                                  },
+                      "presentation":  {
+                                           "focus":  true,
+                                           "reveal":  "always"
+                                       },
+                      "problemMatcher":  [
+
+                                         ],
+                      "group":  {
+                                    "kind":  "build",
+                                    "isDefault":  true
+                                }
+                  },
+                  {
+                      "label":  "Ejemplo resuelto",
+                      "type":  "process",
+                      "command":  "cmd.exe",
+                      "args":  [
+                                   "/d",
+                                   "/c",
+                                   "ejercicio.cmd",
+                                   "demo"
+                               ],
+                      "options":  {
+                                      "cwd":  "${workspaceFolder}"
+                                  },
+                      "presentation":  {
+                                           "focus":  true,
+                                           "reveal":  "always"
+                                       },
+                      "problemMatcher":  [
+
+                                         ]
+                  },
+                  {
+                      "label":  "Pruebas JUnit",
+                      "type":  "process",
+                      "command":  "cmd.exe",
+                      "args":  [
+                                   "/d",
+                                   "/c",
+                                   "ejercicio.cmd",
+                                   "pruebas"
+                               ],
+                      "options":  {
+                                      "cwd":  "${workspaceFolder}"
+                                  },
+                      "presentation":  {
+                                           "focus":  true,
+                                           "reveal":  "always"
+                                       },
+                      "problemMatcher":  [
+
+                                         ]
+                  },
+                  {
+                      "label":  "Ejercicio 2 - Flujo de atencion",
+                      "problemMatcher":  [
+
+                                         ],
+                      "command":  "cmd.exe",
+                      "type":  "process",
+                      "args":  [
+                                   "/d",
+                                   "/c",
+                                   "ejercicio.cmd",
+                                   "flujo"
+                               ],
+                      "options":  {
+                                      "cwd":  "${workspaceFolder}"
+                                  }
+                  },
+                  {
+                      "label":  "Ejercicio 2 - Pruebas JUnit",
+                      "problemMatcher":  [
+
+                                         ],
+                      "command":  "cmd.exe",
+                      "type":  "process",
+                      "args":  [
+                                   "/d",
+                                   "/c",
+                                   "ejercicio.cmd",
+                                   "pruebas2"
+                               ],
+                      "options":  {
+                                      "cwd":  "${workspaceFolder}"
+                                  }
+                  },
+                  {
+                      "label":  "Ejercicio 3 - Iniciar web",
+                      "problemMatcher":  [
+
+                                         ],
+                      "command":  "cmd.exe",
+                      "type":  "process",
+                      "args":  [
+                                   "/d",
+                                   "/c",
+                                   "web.cmd"
+                               ],
+                      "options":  {
+                                      "cwd":  "${workspaceFolder}"
+                                  }
+                  },
+                  {
+                      "label":  "Ejercicio 3 - Pruebas integradas",
+                      "problemMatcher":  [
+
+                                         ],
+                      "command":  "cmd.exe",
+                      "type":  "process",
+                      "args":  [
+                                   "/d",
+                                   "/c",
+                                   "web.cmd",
+                                   "pruebas"
+                               ],
+                      "options":  {
+                                      "cwd":  "${workspaceFolder}"
+                                  }
+                  }
+              ]
+}

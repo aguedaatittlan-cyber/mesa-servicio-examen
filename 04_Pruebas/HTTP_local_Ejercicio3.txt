@@ -1,0 +1,7 @@
+/ HTTP 200
+/solicitudes?estado=RESUELTA&prioridad=CRITICA HTTP 200
+/clientes HTTP 200
+/tecnicos HTTP 200
+/solicitudes/nueva HTTP 200
+Base persistente del lanzamiento: datos-postgresql
+Dashboard: 60 solicitudes en una base inicializada por el generador.

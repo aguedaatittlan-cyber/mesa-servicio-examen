@@ -1,0 +1,98 @@
+newman
+
+Ejercicio 4 · API REST
+
+→ 01 · Crear cliente corporativo
+  POST http://127.0.0.1:18084/api/clientes [201 Created, 301B, 77ms]
+  √  HTTP 201
+
+→ 02 · Consultar clientes
+  GET http://127.0.0.1:18084/api/clientes [200 OK, 1.67kB, 27ms]
+  √  HTTP 200
+  √  Cliente creado visible
+
+→ 03 · Crear solicitud con clave
+  POST http://127.0.0.1:18084/api/solicitudes [201 Created, 471B, 78ms]
+  √  HTTP 201
+  √  Cálculo y estado inicial
+
+→ 04 · Repetir clave y contenido
+  POST http://127.0.0.1:18084/api/solicitudes [200 OK, 435B, 18ms]
+  √  HTTP 200
+  √  Mismo ID
+
+→ 05 · Reutilizar clave con otro contenido
+  POST http://127.0.0.1:18084/api/solicitudes [409 Conflict, 300B, 18ms]
+  √  HTTP 409
+  √  Error con código, mensaje y fecha
+
+→ 06 · Rechazar cantidad fuera de rango
+  POST http://127.0.0.1:18084/api/solicitudes [400 Bad Request, 267B, 60ms]
+  √  HTTP 400
+  √  Error con código, mensaje y fecha
+
+→ 07 · Consultar ID inexistente
+  GET http://127.0.0.1:18084/api/solicitudes/9223372036854775807 [404 Not Found, 278B, 11ms]
+  √  HTTP 404
+  √  Error con código, mensaje y fecha
+
+→ 08 · Rechazar un salto de estado
+  PATCH http://127.0.0.1:18084/api/solicitudes/61/estado [409 Conflict, 283B, 41ms]
+  √  HTTP 409
+  √  Error con código, mensaje y fecha
+
+→ 09 · Aceptar cancelación válida
+  PATCH http://127.0.0.1:18084/api/solicitudes/61/estado [200 OK, 431B, 16ms]
+  √  HTTP 200
+  √  Estado y versión confirmados
+
+→ 10 · Rechazar versión obsoleta
+  PATCH http://127.0.0.1:18084/api/solicitudes/61/estado [409 Conflict, 286B, 16ms]
+  √  HTTP 409
+  √  Error con código, mensaje y fecha
+  √  Explica el conflicto de versión
+
+→ 11 · Consultar detalle
+  GET http://127.0.0.1:18084/api/solicitudes/61 [200 OK, 431B, 10ms]
+  √  HTTP 200
+  √  Estado y versión persistidos
+
+→ 12 · Consultar historial
+  GET http://127.0.0.1:18084/api/solicitudes/61/historial [200 OK, 354B, 15ms]
+  √  HTTP 200
+  √  Solo el cambio aceptado genera historial
+
+→ 13 · Combinar filtros y paginar
+  GET http://127.0.0.1:18084/api/solicitudes?clienteId=13&estado=CANCELADA&prioridad=CRITICA&page=0&size=1 [200 OK, 487B, 39ms]
+  √  HTTP 200
+  √  Una sola coincidencia
+
+→ 14 · Consultar dashboard
+  GET http://127.0.0.1:18084/api/dashboard [200 OK, 721B, 20ms]
+  √  HTTP 200
+  √  Indicadores del servicio
+
+→ 15 · Ver el registro de API en la web
+  GET http://127.0.0.1:18084/solicitudes/61 [200 OK, 1.46kB, 408ms]
+  √  HTTP 200
+  √  El código está en la vista Thymeleaf
+
+┌─────────────────────────┬───────────────────┬───────────────────┐
+│                         │          executed │            failed │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              iterations │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│                requests │                15 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│            test-scripts │                15 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│      prerequest-scripts │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              assertions │                30 │                 0 │
+├─────────────────────────┴───────────────────┴───────────────────┤
+│ total run duration: 1650ms                                      │
+├─────────────────────────────────────────────────────────────────┤
+│ total data received: 5.63kB (approx)                            │
+├─────────────────────────────────────────────────────────────────┤
+│ average response time: 56ms [min: 10ms, max: 408ms, s.d.: 96ms] │
+└─────────────────────────────────────────────────────────────────┘

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{marco :: head('Clientes')}"></head>
+<body><header th:replace="~{marco :: nav}"></header><main>
+<h1>Clientes</h1>
+<section><h2 th:text="${cliente.id == null ? 'Nuevo cliente' : 'Editar cliente'}"></h2>
+<form class="fields" method="post" th:action="@{/clientes/guardar}">
+  <input type="hidden" name="id" th:value="${cliente.id}">
+  <label>Nombre<input name="nombre" th:value="${cliente.nombre}" maxlength="100" required></label>
+  <label>Documento<input name="documento" th:value="${cliente.documento}" minlength="3" maxlength="20" required></label>
+  <label>Correo<input name="correo" type="email" th:value="${cliente.correo}" maxlength="150" required></label>
+  <label>Tipo<select name="tipo" required><option th:each="t : ${tipos}" th:value="${t}" th:text="${t}" th:selected="${cliente.tipo == t}"></option></select></label>
+  <div class="actions"><button>Guardar cliente</button><a th:if="${cliente.id != null}" th:href="@{/clientes}">Cancelar</a></div>
+</form></section>
+<div class="table-wrap"><table><thead><tr><th>Nombre</th><th>Documento</th><th>Correo</th><th>Tipo</th><th>Acciones</th></tr></thead>
+<tbody><tr th:each="c : ${clientes}"><td th:text="${c.nombre}"></td><td th:text="${c.documento}"></td>
+<td th:text="${c.correo}"></td><td th:text="${c.tipo}"></td><td class="row-actions">
+<a th:href="@{/clientes(editar=${c.id})}">Editar</a>
+<form method="post" th:action="@{/clientes/{id}/eliminar(id=${c.id})}"><button class="danger">Eliminar</button></form>
+</td></tr><tr th:if="${#lists.isEmpty(clientes)}"><td colspan="5">Sin clientes registrados.</td></tr></tbody></table></div></main></body>
+</html>

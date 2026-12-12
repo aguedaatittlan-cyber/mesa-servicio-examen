@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{marco :: head('Técnicos')}"></head>
+<body><header th:replace="~{marco :: nav}"></header><main>
+<h1>Técnicos</h1>
+<section><h2 th:text="${tecnico.id == null ? 'Nuevo técnico' : 'Editar técnico'}"></h2>
+<form class="fields" method="post" th:action="@{/tecnicos/guardar}">
+  <input type="hidden" name="id" th:value="${tecnico.id}">
+  <label>Nombre<input name="nombre" th:value="${tecnico.nombre}" maxlength="100" required></label>
+  <label>Especialidad<select name="especialidad" required><option th:each="e : ${especialidades}" th:value="${e}" th:text="${e}" th:selected="${tecnico.especialidad == e}"></option></select></label>
+  <label>Situación<select name="activo"><option value="true" th:selected="${tecnico.id == null or tecnico.activo}">Activo</option><option value="false" th:selected="${tecnico.id != null and !tecnico.activo}">Inactivo</option></select></label>
+  <div class="actions"><button>Guardar técnico</button><a th:if="${tecnico.id != null}" th:href="@{/tecnicos}">Cancelar</a></div>
+</form></section>
+<div class="table-wrap"><table><thead><tr><th>Nombre</th><th>Especialidad</th><th>Situación</th><th>Acciones</th></tr></thead>
+<tbody><tr th:each="t : ${tecnicos}"><td th:text="${t.nombre}"></td><td th:text="${t.especialidad}"></td>
+<td th:text="${t.activo ? 'Activo' : 'Inactivo'}"></td><td class="row-actions"><a th:href="@{/tecnicos(editar=${t.id})}">Editar</a>
+<form method="post" th:action="@{/tecnicos/{id}/eliminar(id=${t.id})}"><button class="danger">Eliminar</button></form>
+</td></tr><tr th:if="${#lists.isEmpty(tecnicos)}"><td colspan="4">Sin técnicos registrados.</td></tr></tbody></table></div></main></body>
+</html>

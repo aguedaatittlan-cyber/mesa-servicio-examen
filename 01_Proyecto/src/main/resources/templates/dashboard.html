@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{marco :: head('Dashboard')}"></head>
+<body><header th:replace="~{marco :: nav}"></header><main>
+<h1>Dashboard</h1>
+<div class="metrics">
+  <section><h2>Solicitudes</h2><strong th:text="${datos.total}">0</strong></section>
+  <section><h2>Urgentes o críticas abiertas</h2><strong th:text="${datos.urgentesAbiertas}">0</strong></section>
+  <section><h2>Ingresos por resueltas</h2><strong th:text="|S/ ${datos.ingresos}|"></strong></section>
+</div>
+<div class="columns">
+<section><h2>Solicitudes por estado</h2><table><thead><tr><th>Estado</th><th>Cantidad</th></tr></thead>
+<tbody><tr th:each="e : ${datos.estados}"><td th:text="${e.key}"></td><td th:text="${e.value}"></td></tr></tbody></table></section>
+<section><h2>Carga por técnico</h2><p>Solicitudes asignadas, en atención y en espera.</p>
+<table><thead><tr><th>Técnico</th><th>Solicitudes</th></tr></thead><tbody>
+<tr th:each="c : ${datos.carga}"><td th:text="${c.nombre}"></td><td th:text="${c.cantidad}"></td></tr>
+<tr th:if="${#lists.isEmpty(datos.carga)}"><td colspan="2">Sin técnicos registrados.</td></tr></tbody></table></section></div></main></body>
+</html>

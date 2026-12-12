@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{marco :: head('Nueva solicitud')}"></head>
+<body><header th:replace="~{marco :: nav}"></header><main>
+<a th:href="@{/solicitudes}">Volver a solicitudes</a><h1>Nueva solicitud</h1>
+<p th:if="${#lists.isEmpty(clientes)}">Registra un <a th:href="@{/clientes}">cliente</a> primero.</p>
+<form class="fields" method="post" th:action="@{/solicitudes}" th:unless="${#lists.isEmpty(clientes)}">
+<label>Cliente<select name="clienteId" required><option th:each="c : ${clientes}" th:value="${c.id}" th:text="${c.nombre}"></option></select></label>
+<label>Tipo<select name="tipo" required><option th:each="t : ${tipos}" th:text="${t}" th:value="${t}"></option></select></label>
+<label>Equipos<input type="number" name="equipos" min="1" max="10" value="1" required></label>
+<label>Prioridad<select name="prioridad" required><option th:each="p : ${prioridades}" th:value="${p}" th:text="${p}"></option></select></label><div class="actions"><button>Registrar solicitud</button></div></form></main></body>
+</html>

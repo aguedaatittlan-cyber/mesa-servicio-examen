@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: ejercicio3.MesaServicioTest
+-------------------------------------------------------------------------------
+Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.85 s -- in ejercicio3.MesaServicioTest

@@ -1,0 +1,6 @@
+﻿2026-12-12T16:10:58.357-05:00  INFO 26056 --- [mesa-servicio] [gres:pid(30532)] i.z.t.d.p.embedded.EmbeddedPostgres      : waiting for server to start....2026-12-12 16:10:58.359 -05 [28448] LOG:  starting PostgreSQL 17.7 on x86_64-windows, compiled by msvc-19.44.35219, 64-bit
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 14.40 s -- in ejercicio3.MesaServicioTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.032 s -- in ejercicio1.CalculadoraTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in ejercicio2.FlujoAtencionTest
+[INFO] Tests run: 45, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

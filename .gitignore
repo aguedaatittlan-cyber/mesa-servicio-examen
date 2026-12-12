@@ -1,0 +1,6 @@
+/01_Proyecto/target/
+/01_Proyecto/datos-postgresql/
+.env
+.env.*
+!.env.example
+*.log

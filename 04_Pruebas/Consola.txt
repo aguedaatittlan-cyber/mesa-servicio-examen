@@ -1,0 +1,7 @@
+Tipo (SOFTWARE/HARDWARE): Equipos (1-10): Prioridad (NORMAL/URGENTE/CRITICA): Cliente corporativo (S/N): Base S/ 360.00
+Volumen -S/ 54.00
+Corporativo -S/ 15.30
+Recargo +S/ 70.00
+Total S/ 360.70
+Otro calculo (S/N): Tipo (SOFTWARE/HARDWARE): Equipos (1-10): Prioridad (NORMAL/URGENTE/CRITICA): Cliente corporativo (S/N): Datos invalidos. Usa las opciones indicadas y de 1 a 10 equipos.
+Otro calculo (S/N): 

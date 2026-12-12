@@ -1,0 +1,38 @@
+newman
+
+Ejercicio 4 · Verificación tras reinicio
+
+→ 11 · Consultar detalle
+  GET http://127.0.0.1:18084/api/solicitudes/61 [200 OK, 431B, 97ms]
+  √  HTTP 200
+  √  Estado y versión persistidos
+
+→ 12 · Consultar historial
+  GET http://127.0.0.1:18084/api/solicitudes/61/historial [200 OK, 354B, 19ms]
+  √  HTTP 200
+  √  Solo el cambio aceptado genera historial
+
+→ 15 · Ver el registro de API en la web
+  GET http://127.0.0.1:18084/solicitudes/61 [200 OK, 1.46kB, 420ms]
+  √  HTTP 200
+  √  El código está en la vista Thymeleaf
+
+┌─────────────────────────┬────────────────────┬────────────────────┐
+│                         │           executed │             failed │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              iterations │                  1 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│                requests │                  3 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│            test-scripts │                  3 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│      prerequest-scripts │                  0 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              assertions │                  6 │                  0 │
+├─────────────────────────┴────────────────────┴────────────────────┤
+│ total run duration: 811ms                                         │
+├───────────────────────────────────────────────────────────────────┤
+│ total data received: 1.72kB (approx)                              │
+├───────────────────────────────────────────────────────────────────┤
+│ average response time: 178ms [min: 19ms, max: 420ms, s.d.: 173ms] │
+└───────────────────────────────────────────────────────────────────┘

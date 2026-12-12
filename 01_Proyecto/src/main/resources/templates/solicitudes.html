@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{marco :: head('Solicitudes')}"></head>
+<body><header th:replace="~{marco :: nav}"></header><main>
+<div class="title"><h1>Solicitudes</h1><a class="button" th:href="@{/solicitudes/nueva}">Nueva solicitud</a></div>
+<form class="fields" th:action="@{/solicitudes}" method="get">
+  <label>Estado<select name="estado"><option value="">Todos</option><option th:each="e : ${estados}" th:value="${e}" th:text="${e}" th:selected="${e == filtro.estado}"></option></select></label>
+  <label>Prioridad<select name="prioridad"><option value="">Todas</option><option th:each="p : ${prioridades}" th:value="${p}" th:text="${p}" th:selected="${p == filtro.prioridad}"></option></select></label>
+  <label>Técnico<select name="tecnicoId"><option value="">Todos</option><option th:each="t : ${tecnicos}" th:value="${t.id}" th:text="${t.nombre}" th:selected="${t.id == filtro.tecnicoId}"></option></select></label>
+  <label>Cliente<select name="clienteId"><option value="">Todos</option><option th:each="c : ${clientes}" th:value="${c.id}" th:text="${c.nombre}" th:selected="${c.id == filtro.clienteId}"></option></select></label>
+  <label>Desde<input name="desde" type="date" th:value="${filtro.desde}"></label>
+  <label>Hasta<input name="hasta" type="date" th:value="${filtro.hasta}"></label>
+  <div class="actions"><button>Filtrar</button><a th:href="@{/solicitudes}">Limpiar</a></div>
+</form>
+<p th:text="|${pagina.totalElements} resultados|"></p>
+<div class="table-wrap"><table><thead><tr><th>Solicitud</th><th>Cliente</th><th>Técnico</th><th>Prioridad</th><th>Estado</th><th>Costo</th><th>Fecha UTC</th></tr></thead>
+<tbody><tr th:each="s : ${pagina.content}">
+<td><a th:href="@{/solicitudes/{id}(id=${s.id})}" th:text="${s.codigo}"></a></td><td th:text="${s.cliente}"></td>
+<td th:text="${s.tecnico ?: 'Sin asignar'}"></td><td th:text="${s.prioridad}"></td><td th:text="${s.estado}"></td>
+<td th:text="|S/ ${s.total}|"></td><td th:text="${s.fecha}"></td></tr>
+<tr th:if="${pagina.empty}"><td colspan="7">Sin resultados para estos filtros.</td></tr></tbody></table></div>
+<div class="paging" th:if="${pagina.totalPages > 0}">
+<a th:if="${pagina.hasPrevious()}" th:href="@{/solicitudes(page=${pagina.number-1},estado=${filtro.estado},prioridad=${filtro.prioridad},tecnicoId=${filtro.tecnicoId},clienteId=${filtro.clienteId},desde=${filtro.desde},hasta=${filtro.hasta})}">Anterior</a>
+<span th:text="|Página ${pagina.number+1} de ${pagina.totalPages}|"></span>
+<a th:if="${pagina.hasNext()}" th:href="@{/solicitudes(page=${pagina.number+1},estado=${filtro.estado},prioridad=${filtro.prioridad},tecnicoId=${filtro.tecnicoId},clienteId=${filtro.clienteId},desde=${filtro.desde},hasta=${filtro.hasta})}">Siguiente</a>
+</div></main></body>
+</html>

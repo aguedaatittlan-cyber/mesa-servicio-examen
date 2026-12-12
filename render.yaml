@@ -1,0 +1,45 @@
+services:
+  - type: web
+    name: mesa-servicio-examen
+    runtime: docker
+    rootDir: 01_Proyecto
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: oregon
+    healthCheckPath: /api/dashboard
+    envVars:
+      - key: SERVER_ADDRESS
+        value: 0.0.0.0
+      - key: APP_SEED
+        value: "true"
+      - key: DB_DDL
+        value: update
+      - key: JAVA_TOOL_OPTIONS
+        value: "-XX:MaxRAMPercentage=65.0 -XX:ActiveProcessorCount=2"
+      - key: DB_HOST
+        fromDatabase:
+          name: mesa-servicio-examen-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: mesa-servicio-examen-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: mesa-servicio-examen-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: mesa-servicio-examen-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: mesa-servicio-examen-db
+          property: password
+
+databases:
+  - name: mesa-servicio-examen-db
+    region: oregon
+    plan: free
+    postgresMajorVersion: "17"
+    ipAllowList: []
